@@ -402,6 +402,7 @@ int load_patients_from_json(PatientStore *store) {
     }
 
     char line[256];
+    int yuklenen = 0;
 
     while (fgets(line, sizeof(line), dosya)) {
         if (strstr(line, "\"id\"")) {
@@ -421,7 +422,7 @@ int load_patients_from_json(PatientStore *store) {
 
             if (okunan == 3) {
                 store->data[store->size++] = p;
-                return 1;
+                yuklenen++;
             } else {
                 free(p);
             }
@@ -429,6 +430,7 @@ int load_patients_from_json(PatientStore *store) {
     }
 
     fclose(dosya);
+    return yuklenen > 0;
 }
 
 void write_log(const char *message) {
